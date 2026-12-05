@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXBUILD - Montage, réparation, nettoyage et optimisation de PC.">
+<title>NEXBUILD | Votre PC, votre projet</title>
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#101725;
+  --blue:#3985ff;
+  --purple:#8758ff;
+  --white:#f4f6fb;
+  --muted:#a1acc0;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial, sans-serif;
+  line-height:1.6;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,90%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,11,18,.94);
+  border-bottom:1px solid #202a3b;
+  backdrop-filter:blur(12px);
+}
+nav {
+  min-height:76px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.logo {font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span {color:var(--blue)}
+.navlinks {display:flex;gap:25px;align-items:center}
+.navlinks a {font-size:14px;color:#d4dbea}
+.navlinks a:hover {color:var(--blue)}
+.btn {
+  display:inline-block;padding:13px 22px;
+  border-radius:8px;font-weight:bold;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:white;border:0;cursor:pointer;
+}
+.btn:hover {filter:brightness(1.15)}
+.hero {
+  min-height:570px;display:flex;align-items:center;
+  background:linear-gradient(90deg,#080b12 5%,rgba(8,11,18,.88) 45%,rgba(8,11,18,.25)),
+  url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content {max-width:650px;padding:90px 0}
+.eyebrow {color:#70aaff;font-weight:bold;letter-spacing:3px;font-size:13px}
+h1 {font-size:clamp(42px,7vw,72px);line-height:1.08;margin:20px 0}
+h1 span {color:#5d9aff}
+.hero p {color:#c1cada;font-size:18px;max-width:570px;margin-bottom:30px}
+section {padding:85px 0}
+.section-title {text-align:center;margin-bottom:45px}
+.section-title h2 {font-size:36px;margin-bottom:10px}
+.section-title p {color:var(--muted)}
+.cards {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.card {
+  background:var(--panel);padding:25px;
+  border:1px solid #253149;border-radius:13px;
+  transition:.2s;
+}
+.card:hover {transform:translateY(-5px);border-color:var(--blue)}
+.card .symbol {font-size:30px;margin-bottom:15px}
+.card h3 {margin-bottom:10px}
+.card p {color:var(--muted);font-size:14px}
+.dark-section {background:#0d1320}
+.gallery {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.gallery img {
+  width:100%;height:235px;object-fit:cover;
+  border-radius:12px;border:1px solid #29344a;
+}
+.gallery h3 {margin:12px 0 5px}
+.gallery p {color:var(--muted);font-size:14px}
+.about {
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:45px;
+}
+.about img {width:100%;border-radius:15px}
+.about p {color:var(--muted);margin:15px 0}
+.form-wrap {
+  max-width:760px;margin:auto;
+  padding:30px;background:var(--panel);
+  border:1px solid #29344a;border-radius:15px;
+}
+form {display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field {display:flex;flex-direction:column;gap:7px}
+.field.full {grid-column:1/-1}
+label {font-size:14px;color:#dce5f5}
+input,select,textarea {
+  width:100%;padding:13px;
+  background:#080e19;color:white;
+  border:1px solid #34415a;border-radius:7px;
+  font:inherit;
+}
+textarea {min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus {outline:1px solid var(--blue)}
+input[type=file] {font-size:13px}
+.form-note {color:var(--muted);font-size:12px}
+footer {
+  padding:35px 0;background:#05070c;
+  border-top:1px solid #202a3b;text-align:center;
+}
+footer p {color:var(--muted);font-size:13px}
+footer .logo {margin-bottom:10px}
+@media(max-width:850px) {
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .gallery {grid-template-columns:1fr 1fr}
+  .navlinks {gap:12px}
+}
+@media(max-width:600px) {
+  nav {flex-wrap:wrap;padding:15px 0}
+  .navlinks {width:100%;justify-content:space-between;gap:7px}
+  .navlinks a {font-size:12px}
+  .hero {min-height:520px}
+  .cards,.gallery,.about {grid-template-columns:1fr}
+  form {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  section {padding:60px 0}
+  .section-title h2 {font-size:29px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#accueil">NEX<span>BUILD</span></a>
+    <div class="navlinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Prestations</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#apropos">À propos</a>
+      <a href="#devis">Devis</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="container hero-content">
+    <div class="eyebrow">ASSEMBLAGE • PERFORMANCE • FIABILITÉ</div>
+    <h1>VOTRE PC.<br><span>VOTRE PROJET.</span></h1>
+    <p>
+      NEXBUILD vous accompagne dans la création,
+      l'amélioration et l'entretien de votre ordinateur.
+      Un PC adapté à vos besoins et à votre budget.
+    </p>
+    <a class="btn" href="#devis">Demander un devis →</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nos prestations</h2>
+      <p>Des solutions adaptées à votre ordinateur.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">🖥️</div>
+        <h3>Montage PC</h3>
+        <p>Assemblage complet de votre configuration selon votre budget et vos besoins.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🔧</div>
+        <h3>Réparation</h3>
+        <p>Diagnostic et recherche de solutions pour vos problèmes informatiques.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">⚡</div>
+        <h3>Optimisation</h3>
+        <p>Amélioration des performances et accompagnement dans vos upgrades.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🧹</div>
+        <h3>Nettoyage</h3>
+        <p>Entretien de votre PC et dépoussiérage pour préserver son fonctionnement.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="galerie">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nos inspirations PC</h2>
+      <p>Quelques exemples de styles et de configurations.</p>
+    </div>
+    <div class="gallery">
+      <article>
+        <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80" alt="PC gaming">
+        <h3>Gaming RGB</h3>
+        <p>Un style moderne et lumineux.</p>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Ordinateur de bureau">
+        <h3>Setup performant</h3>
+        <p>Une configuration pensée pour jouer.</p>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80" alt="Composants PC">
+        <h3>Composants</h3>
+        <p>Chaque pièce compte dans votre configuration.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="container about">
+    <div>
+      <div class="eyebrow">QUI SOMMES-NOUS ?</div>
+      <h2 style="font-size:36px;margin:12px 0">Bienvenue chez NEXBUILD</h2>
+      <p>
+        NEXBUILD est un projet dédié à l'univers informatique
+        et à la personnalisation des PC.
+      </p>
+      <p>
+        Notre objectif : vous aider à trouver une configuration
+        adaptée à votre utilisation, avec un accompagnement
+        simple et transparent.
+      </p>
+      <a class="btn" href="#devis">Parlons de votre projet</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80" alt="Configuration ordinateur">
+  </div>
+</section>
+
+<section class="dark-section" id="devis">
+  <div class="container">
+    <div class="section-title">
+      <h2>Votre projet commence ici</h2>
+      <p>Présentez-nous votre besoin pour préparer une proposition.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="quoteForm">
+        <div class="field">
+          <label for="name">Nom / Prénom *</label>
+          <input id="name" name="name" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="email">Adresse e-mail *</label>
+          <input id="email" name="email" type="email" required placeholder="vous@email.com">
+        </div>
+        <div class="field">
+          <label for="service">Prestation souhaitée *</label>
+          <select id="service" name="service" required>
+            <option value="">Choisir une prestation</option>
+            <option>Montage complet</option>
+            <option>Réparation / Diagnostic</option>
+            <option>Upgrade PC</option>
+            <option>Nettoyage</option>
+            <option>Optimisation</option>
+            <option>Conseil configuration</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget">Budget composants</label>
+          <select id="budget" name="budget">
+            <option>Moins de 500 €</option>
+            <option>500 à 800 €</option>
+            <option>800 à 1 200 €</option>
+            <option>1 200 à 1 500 €</option>
+            <option>1 500 à 2 000 €</option>
+            <option>Plus de 2 000 €</option>
+            <option>À définir</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="labor">Budget main-d'œuvre</label>
+          <select id="labor" name="labor">
+            <option>À définir</option>
+            <option>Moins de 50 €</option>
+            <option>50 à 100 €</option>
+            <option>100 à 150 €</option>
+            <option>Plus de 150 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="usage">Utilisation principale</label>
+          <select id="usage" name="usage">
+            <option>Gaming</option>
+            <option>Bureautique</option>
+            <option>Création / Montage vidéo</option>
+            <option>Polyvalent</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="components">Composants ou préférences</label>
+          <input id="components" name="components" placeholder="Ex : AMD, NVIDIA, RGB, Wi-Fi...">
+        </div>
+        <div class="field full">
+          <label for="message">Décrivez votre projet *</label>
+          <textarea id="message" name="message" required placeholder="Expliquez-nous ce que vous recherchez..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="photo">Photo ou fichier de votre projet (facultatif)</label>
+          <input id="photo" type="file" accept="image/*,.pdf">
+          <p class="form-note">La pièce jointe sera à transmettre séparément lors du premier contact.</p>
+        </div>
+        <div class="field full">
+          <button class="btn" type="submit">Préparer ma demande de devis →</button>
+          <p class="form-note" id="formMessage">
+            Formulaire de démonstration : l'envoi définitif sera activé après configuration du contact e-mail.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container section-title">
+    <h2>Ils nous font confiance</h2>
+    <p>Les avis de nos futurs clients apparaîtront ici.</p>
+    <p style="margin-top:20px;color:#70aaff">Votre expérience compte pour NEXBUILD.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">NEX<span style="color:#3985ff">BUILD</span></div>
+    <p>Votre PC. Votre projet. Notre savoir-faire.</p>
+    <p style="margin-top:12px">© 2026 NEXBUILD - Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('quoteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('formMessage').textContent =
+    "Merci ! Le formulaire est prêt visuellement. Son envoi sera activé après connexion d'un service de réception des demandes.";
+});
+</script>
+</body>
+</html>
